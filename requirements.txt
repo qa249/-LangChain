@@ -1,0 +1,7 @@
+# 核心依赖：LangChain 的模型抽象 + OpenAI 兼容客户端
+langchain-core>=0.3.0,<1.0.0
+langchain-openai>=0.2.0,<1.0.0
+# 向量化与相似度计算（纯 numpy，无需 PyTorch）
+numpy>=1.26.0
+# 读取 .env 配置
+python-dotenv>=1.0.0

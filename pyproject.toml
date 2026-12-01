@@ -1,0 +1,25 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "cinema-cs-agent"
+version = "1.0.0"
+description = "星幕影城智能客服 Agent：轻量 RAG + LangChain 实现，开箱可跑"
+readme = "README.md"
+requires-python = ">=3.9"
+license = { text = "MIT" }
+authors = [{ name = "cinema" }]
+keywords = ["langchain", "rag", "agent", "customer-service", "llm"]
+dependencies = [
+    "langchain-core>=0.3.0,<1.0.0",
+    "langchain-openai>=0.2.0,<1.0.0",
+    "numpy>=1.26.0",
+    "python-dotenv>=1.0.0",
+]
+
+[project.scripts]
+cinema-agent = "cinema_agent.cli:main"
+
+[tool.setuptools]
+packages = ["cinema_agent"]

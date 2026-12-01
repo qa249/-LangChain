@@ -1,0 +1,9 @@
+[
+  {"movie": "流浪地球3", "date": "2026-12-01", "time": "19:30", "hall": "7号厅（IMAX）", "version": "国语2D", "price": 69.0, "seats_left": 36},
+  {"movie": "流浪地球3", "date": "2026-12-01", "time": "22:00", "hall": "7号厅（IMAX）", "version": "国语2D", "price": 59.0, "seats_left": 12},
+  {"movie": "深海回响", "date": "2026-12-02", "time": "14:20", "hall": "3号厅", "version": "国语2D", "price": 45.0, "seats_left": 78},
+  {"movie": "深海回响", "date": "2026-12-02", "time": "20:10", "hall": "8号厅（杜比全景声）", "version": "国语2D", "price": 55.0, "seats_left": 41},
+  {"movie": "功夫熊猫5", "date": "2026-12-01", "time": "10:10", "hall": "9号厅（儿童主题）", "version": "国语3D", "price": 35.0, "seats_left": 60},
+  {"movie": "功夫熊猫5", "date": "2026-12-02", "time": "16:30", "hall": "2号厅", "version": "国语3D", "price": 35.0, "seats_left": 88},
+  {"movie": "长夜将尽", "date": "2026-12-01", "time": "21:40", "hall": "5号厅", "version": "国语2D", "price": 42.0, "seats_left": 23}
+]
