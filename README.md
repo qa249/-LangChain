@@ -240,22 +240,3 @@ A：TF-IDF 类稀疏向量的绝对值本来就低，看**相对排序**而不�
 阈值是按本知识库实测分布定的，换知识库后建议重新看一遍分布再调 `MIN_SCORE`。
 
 ---
-
-## 上传到 GitHub
-
-```bash
-cd cinema
-git init
-git add .
-git commit -m "feat: 影院智能客服 Agent（RAG + LangChain 极简版）"
-git branch -M main
-git remote add origin https://github.com/<你的用户名>/cinema-cs-agent.git
-git push -u origin main
-```
-
-> `.gitignore` 已排除 `.env`、`.venv`、`__pycache__`。
-> **提交前务必确认 `.env` 没被加进去**，API Key 泄露会被盗刷。
-
-## License
-
-[MIT](LICENSE)
