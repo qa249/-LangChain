@@ -146,18 +146,16 @@ token 序列
         └──► 回到 LLM（最多 MAX_ROUNDS 轮）
 ```
 
-核心代码只有 30 行（`agent.py` 的 `chat()`）：
-
 ```python
 for step in range(settings.max_rounds):
     ai_message = self.llm.invoke(messages)
     messages.append(ai_message)
 
-    if not ai_message.tool_calls:          # 不再调工具 = 想好了答案
+    if not ai_message.tool_calls:        
         answer = _as_text(ai_message.content)
         break
 
-    for call in ai_message.tool_calls:     # 逐个执行，结果回填
+    for call in ai_message.tool_calls:    
         observation = execute_tool(call["name"], call["args"])
         messages.append(ToolMessage(content=observation, tool_call_id=call["id"]))
 ```
@@ -177,9 +175,6 @@ LangChain 1.x 已把 `langchain.agents.AgentExecutor` 拆分到 `langchain-class
 | `query_schedule` | 排片、场次、余票、票价 | 查模拟排片系统 |
 | `transfer_to_human` | 查不到、要投诉、退款争议、明确要人工 | 兜底建工单 |
 
-工具能不能被正确调用，**90% 取决于 docstring**——模型是读这段文字来决定用不用它的。
-所以每个 tool 的注释都写清了「什么时候用、参数长什么样、不要做什么」。
-
 ---
 
 ## 换成生产方案
@@ -187,7 +182,6 @@ LangChain 1.x 已把 `langchain.agents.AgentExecutor` 拆分到 `langchain-class
 ### 替换向量库（Chroma / Milvus）
 
 `rag.py` 的 `LocalRetriever` 继承自 `BaseRetriever`，只要新实现三个字段即可替换，
-`tools.py` 和 `agent.py` 一行都不用改：
 
 ```python
 from langchain_chroma import Chroma
